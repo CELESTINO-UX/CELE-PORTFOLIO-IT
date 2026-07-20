@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Celestino Otieno · IT Technician · ATS CV</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e9edf2;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #1e2b37;
+        }
+
+        .cv-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.2);
+            overflow: hidden;
+        }
+
+        /* ── DOWNLOAD BAR with password modal ── */
+        .download-bar {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            background: #0b2a3b;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(11, 42, 59, 0.25);
+            border: 1px solid #2f6b84;
+        }
+
+        .btn-download:hover {
+            background: #1a4a62;
+        }
+
+        .btn-download i {
+            font-size: 1.2rem;
+        }
+
+        /* ── PASSWORD MODAL ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 2.5rem 2.8rem;
+            border-radius: 24px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .modal-box h2 {
+            font-size: 1.4rem;
+            color: #0b2a3b;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-box p {
+            color: #3d637b;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #dde7f0;
+            border-radius: 40px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+            text-align: center;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .modal-box input:focus {
+            border-color: #2b7a9c;
+        }
+
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            justify-content: center;
+        }
+
+        .modal-box .modal-actions button {
+            padding: 0.6rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .modal-box .btn-unlock {
+            background: #0b2a3b;
+            color: white;
+        }
+
+        .modal-box .btn-unlock:hover {
+            background: #1a4a62;
+        }
+
+        .modal-box .btn-cancel {
+            background: #e9edf2;
+            color: #1e2b37;
+        }
+
+        .modal-box .btn-cancel:hover {
+            background: #d5dce3;
+        }
+
+        .modal-box .error-msg {
+            color: #c0392b;
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+            display: none;
+        }
+
+        .modal-box .error-msg.show {
+            display: block;
+        }
+
+        /* ── HEADER ── */
+        .ats-header {
+            background: #0b2a3b;
+            padding: 1.8rem 2.8rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #4fc3f7;
+        }
+
+        .ats-header .name-title h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .ats-header .name-title .badge-role {
+            background: rgba(79, 195, 247, 0.15);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4px;
+        }
+
+        .ats-header .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+        }
+
+        .ats-header .contact-links a {
+            color: #e0f2fe;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ats-header .contact-links a:hover {
+            color: #b3e5fc;
+        }
+
+        .ats-header .contact-links i {
+            width: 1.2rem;
+            text-align: center;
+        }
+
+        /* ── MAIN GRID ── */
+        .ats-grid {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 0;
+            background: #fafcfe;
+        }
+
+        /* ── SIDEBAR ── */
+        .ats-sidebar {
+            background: #f4f9fe;
+            padding: 2rem 1.8rem;
+            border-right: 1px solid #dde7f0;
+        }
+
+        .ats-sidebar .section {
+            margin-bottom: 2rem;
+        }
+
+        .ats-sidebar .section h3 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #1a4a62;
+            border-bottom: 2px solid #cddceb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .ats-sidebar .profile-text {
+            font-size: 0.92rem;
+            color: #1f3443;
+            line-height: 1.6;
+        }
+
+        .ats-sidebar .profile-text p {
+            margin-bottom: 0.6rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .skill-tag {
+            background: white;
+            padding: 0.2rem 0.85rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #0a3142;
+            border: 1px solid #bfd4e5;
+        }
+        .skill-tag i {
+            margin-right: 4px;
+            color: #1f6e8c;
+            font-size: 0.65rem;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            border-left: 3px solid #3b9bc0;
+            font-size: 0.88rem;
+        }
+        .cert-item strong {
+            display: block;
+            font-weight: 600;
+            color: #0d3345;
+        }
+        .cert-item span {
+            font-size: 0.72rem;
+            color: #3c637b;
+            background: #e7eff7;
+            padding: 0.05rem 0.6rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        .ref-item {
+            font-size: 0.88rem;
+            margin-bottom: 0.8rem;
+        }
+        .ref-item strong {
+            display: block;
+            color: #0a2a3b;
+        }
+        .ref-item .ref-role {
+            font-size: 0.78rem;
+            color: #3b5e75;
+        }
+        .ref-item .ref-phone {
+            font-size: 0.78rem;
+            color: #1d5777;
+            display: block;
+        }
+
+        /* ── MAIN CONTENT ── */
+        .ats-main {
+            padding: 2rem 2.5rem 2.5rem 2.5rem;
+            background: white;
+        }
+
+        .ats-main .section {
+            margin-bottom: 2rem;
+        }
+
+        .ats-main .section h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #103645;
+            border-bottom: 3px solid #c5dcee;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ats-main .section h2 i {
+            color: #2b7a9c;
+            font-size: 1.1rem;
+        }
+
+        .exp-item {
+            margin-bottom: 1.6rem;
+        }
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.2rem;
+        }
+        .exp-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0a2c3e;
+        }
+        .exp-header .org {
+            font-weight: 500;
+            color: #1b5777;
+        }
+        .exp-header .date {
+            font-size: 0.78rem;
+            background: #e7f0f8;
+            padding: 0.15rem 1rem;
+            border-radius: 40px;
+            color: #17445c;
+            font-weight: 500;
+        }
+
+        .exp-desc ul {
+            list-style: none;
+            padding-left: 0.2rem;
+            margin-top: 0.3rem;
+        }
+        .exp-desc li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 0.92rem;
+            margin-bottom: 0.25rem;
+        }
+        .exp-desc li i {
+            color: #1f7a9e;
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            min-width: 1.1rem;
+        }
+
+        .impact-highlight {
+            background: #e9f3fa;
+            border-radius: 14px;
+            padding: 0.6rem 1.2rem;
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            font-size: 0.85rem;
+        }
+        .impact-highlight span i {
+            color: #146b8f;
+            margin-right: 5px;
+        }
+
+        .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: #f7faff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #dce8f2;
+            align-items: center;
+        }
+        .edu-item .edu-detail {
+            font-size: 0.8rem;
+            color: #1f5777;
+            background: #e7f0f8;
+            padding: 0.05rem 0.8rem;
+            border-radius: 30px;
+        }
+        .badge-tech {
+            background: #d7e8f5;
+            padding: 0.05rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #11506d;
+        }
+
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 6px;
+        }
+        .comp-item {
+            background: #f2f8ff;
+            padding: 0.2rem 0.9rem 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.78rem;
+            border: 1px solid #d2e2f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .comp-item i {
+            color: #1f6e8c;
+            width: 1.1rem;
+            font-size: 0.75rem;
+        }
+
+        .soft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px;
+        }
+        .soft-card {
+            background: #f5faff;
+            border-radius: 12px;
+            padding: 0.6rem 0.9rem;
+            border-left: 3px solid #4fc3f7;
+        }
+        .soft-card strong {
+            display: block;
+            font-size: 0.85rem;
+            color: #0a2c3e;
+        }
+        .soft-card strong i {
+            color: #1f7a9e;
+            margin-right: 5px;
+            width: 1.1rem;
+        }
+        .soft-card span {
+            font-size: 0.82rem;
+            color: #1f4055;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .values-badge {
+            background: #dcecf9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #0a3142;
+            margin-top: 0.4rem;
+        }
+        .values-badge span i {
+            color: #1f6e8c;
+            margin-right: 4px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 6px;
+        }
+        .kpi-item {
+            background: #f0f7fe;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            border: 1px solid #d2e2f0;
+            display: inline-block;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 800px) {
+            .ats-grid {
+                grid-template-columns: 1fr;
+            }
+            .ats-sidebar {
+                border-right: 0;
+                border-bottom: 1px solid #dde7f0;
+            }
+            .ats-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+            .ats-header .contact-links {
+                background: transparent;
+                padding: 0;
+                border-radius: 0;
+                backdrop-filter: none;
+                gap: 0.5rem 1.2rem;
+            }
+            .ats-main {
+                padding: 1.5rem;
+            }
+            .comp-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .soft-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .download-bar {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ats-header .contact-links {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+            .comp-grid,
+            .soft-grid {
+                grid-template-columns: 1fr;
+            }
+            .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 3px;
+            }
+            .btn-download {
+                width: 100%;
+                justify-content: center;
+            }
+            .modal-box {
+                padding: 1.8rem 1.5rem;
+            }
+        }
+
+        /* ── PRINT (for download) ── */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            .cv-wrapper {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            .download-bar {
+                display: none !important;
+            }
+            .btn-download {
+                display: none !important;
+            }
+            .modal-overlay {
+                display: none !important;
+            }
+            .ats-header {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .ats-sidebar {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .impact-highlight,
+            .values-badge,
+            .kpi-item,
+            .comp-item,
+            .soft-card,
+            .cert-item,
+            .edu-item {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── PASSWORD MODAL ─── -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-box">
+            <i class="fas fa-lock" style="font-size:2.2rem;color:#0b2a3b;margin-bottom:0.5rem;"></i>
+            <h2>Password Protected</h2>
+            <p>Enter the password to download this CV.</p>
+            <input type="password" id="passwordInput" placeholder="Enter password" maxlength="20" />
+            <div class="error-msg" id="errorMsg"><i class="fas fa-exclamation-circle"></i> Incorrect password. Please try again.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-unlock" onclick="unlockDownload()"><i class="fas fa-unlock-alt"></i> Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── DOWNLOAD BAR ─── -->
+    <div class="download-bar">
+        <button class="btn-download" onclick="openModal()">
+            <i class="fas fa-file-pdf"></i> Download CV (PDF)
+        </button>
+    </div>
+
+    <!-- ─── CV WRAPPER ─── -->
+    <div class="cv-wrapper" id="cv-content">
+
+        <!-- HEADER -->
+        <header class="ats-header">
+            <div class="name-title">
+                <h1>Celestino Otieno</h1>
+                <div class="badge-role">
+                    <i class="fas fa-laptop-code" style="margin-right:6px;"></i> IT Technician · ICT Support Specialist
+                </div>
+            </div>
+            <div class="contact-links">
+                <a href="tel:+254714019736"><i class="fas fa-phone-alt"></i> +254 714 019 736</a>
+                <a href="mailto:onyangocelestino@gmail.com"><i class="fas fa-envelope"></i> onyangocelestino</a>
+                <a href="#"><i class="fab fa-linkedin-in"></i> linkedin.com/in/celestino-otieno</a>
+                <a href="#"><i class="fab fa-github"></i> github.com/CELESTINO-UX</a>
+            </div>
+        </header>
+
+        <!-- GRID -->
+        <div class="ats-grid">
+
+            <!-- SIDEBAR -->
+            <aside class="ats-sidebar">
+                <div class="section">
+                    <h3><i class="fas fa-user-circle" style="margin-right:6px;"></i> Profile</h3>
+                    <div class="profile-text">
+                        <p><i class="fas fa-check-circle" style="color:#1a6b8a;margin-right:4px;"></i> IT Technician &amp; ICT Support Specialist with 3+ years of hands-on experience in hardware/network troubleshooting, system administration, and user training across academic and public sectors.</p>
+                        <p>Proven track record in library automation, cybersecurity awareness, and delivering accessible ICT programs.</p>
+                        <p style="background:#e3eff9;padding:0.2rem 0.6rem;border-radius:30px;font-size:0.85rem;display:inline-block;margin-top:4px;"><i class="fas fa-server" style="color:#136f94;"></i> ERP · PMS · POS · HMS/EMR</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-microchip"></i> Core Technical</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag"><i class="fas fa-network-wired"></i> Network Admin</span>
+                        <span class="skill-tag"><i class="fas fa-shield-alt"></i> Cybersecurity</span>
+                        <span class="skill-tag"><i class="fas fa-database"></i> SQL / Python</span>
+                        <span class="skill-tag"><i class="fas fa-cloud"></i> M365 / Azure</span>
+                        <span class="skill-tag"><i class="fas fa-users-cog"></i> Active Directory</span>
+                        <span class="skill-tag"><i class="fas fa-tools"></i> Tier 1/2/3 Support</span>
+                        <span class="skill-tag"><i class="fas fa-code"></i> React / Next / PHP</span>
+                        <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Flutter</span>
+                        <span class="skill-tag"><i class="fas fa-phone-alt"></i> 3CX IP Telephony</span>
+                        <span class="skill-tag"><i class="fas fa-ticket-alt"></i> osTicket</span>
+                        <span class="skill-tag"><i class="fas fa-hospital"></i> HMS / EMR</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                    <div class="cert-item"><strong>Advanced Cybersecurity – Threats &amp; Governance</strong><span>Great Learning, 2025</span></div>
+                    <div class="cert-item"><strong>Cyber Forensics</strong><span>2025</span></div>
+                    <div class="cert-item"><strong>Data Visualization with Power BI</strong><span>2022</span></div>
+                    <div class="cert-item"><strong>Infection Prevention &amp; Control</strong><span>The National College, 2026</span></div>
+                    <div class="cert-item"><strong>Fire Safety Training</strong><span>2025</span></div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-address-card"></i> Referees</h3>
+                    <div class="ref-item"><strong>Silas Otieno</strong><span class="ref-role">Head of Dept. Humanities, Consolata School</span><span class="ref-phone">+254 707 445 341</span></div>
+                    <div class="ref-item"><strong>Collins Kirui</strong><span class="ref-role">Dean of Students &amp; Exams, Lukenya British School</span><span class="ref-phone">+254 702 194 494</span></div>
+                    <div class="ref-item"><strong>George Okoth</strong><span class="ref-role">Priest &amp; US Army Officer</span><span class="ref-phone">+1 210 753 5656</span></div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="ats-main">
+
+                <!-- PROFESSIONAL SUMMARY -->
+                <section class="section">
+                    <h2><i class="fas fa-bullseye"></i> Professional Summary</h2>
+                    <p style="font-size:0.95rem;background:#f3f9ff;padding:0.6rem 1.2rem;border-radius:14px;border-left:4px solid #2b7a9c;">
+                        <i class="fas fa-check-circle" style="color:#136f94;margin-right:6px;"></i>
+                        IT Technician &amp; ICT Support Specialist with 3+ years’ experience in systems administration, network troubleshooting, and end-user training.
+                        Adept at managing ICT infrastructure, automating library systems, and implementing cybersecurity best practices.
+                        Delivered 25% faster research retrieval and 60% reduction in misfiling through structured digital solutions.
+                    </p>
+                </section>
+
+                <!-- SOFT SKILLS -->
+                <section class="section">
+                    <h2><i class="fas fa-handshake"></i> Soft Skills</h2>
+                    <div class="soft-grid">
+                        <div class="soft-card"><strong><i class="fas fa-users"></i> Leadership</strong><span>Strong team management — led ICT club with 45% membership growth.</span></div>
+                        <div class="soft-card"><strong><i class="fas fa-comment-dots"></i> Communication</strong><span>Translates complex technical issues into clear language for non-technical staff.</span></div>
+                        <div class="soft-card"><strong><i class="fas fa-clock"></i> Pressure &amp; Deadlines</strong><span>Consistently resolves critical incidents within SLAs while managing multiple priorities.</span></div>
+                        <div class="soft-card" style="border-left-color:#b13e3e;"><strong><i class="fas fa-shield-alt"></i> Integrity</strong><span>Handles sensitive data with discretion; aligns ICT initiatives with organizational goals.</span></div>
+                    </div>
+                </section>
+
+                <!-- TECHNICAL COMPETENCIES -->
+                <section class="section">
+                    <h2><i class="fas fa-cogs"></i> Technical Competencies</h2>
+                    <div class="comp-grid">
+                        <span class="comp-item"><i class="fas fa-network-wired"></i> ICT Infrastructure &amp; Network Admin</span>
+                        <span class="comp-item"><i class="fas fa-cloud"></i> Microsoft 365 Administration</span>
+                        <span class="comp-item"><i class="fas fa-user-tag"></i> Active Directory &amp; Identity Management</span>
+                        <span class="comp-item"><i class="fas fa-shield-virus"></i> Cybersecurity &amp; Endpoint Protection</span>
+                        <span class="comp-item"><i class="fas fa-database"></i> Backup &amp; Disaster Recovery</span>
+                        <span class="comp-item"><i class="fas fa-cloud-upload-alt"></i> Cloud Technologies (Azure, AWS)</span>
+                        <span class="comp-item"><i class="fas fa-plug"></i> Business Systems Integration (APIs, middleware)</span>
+                        <span class="comp-item"><i class="fas fa-rocket"></i> Power Platform (Apps, Automate, Pages)</span>
+                        <span class="comp-item"><i class="fas fa-chart-pie"></i> Power BI &amp; Data Analytics</span>
+                        <span class="comp-item"><i class="fas fa-headset"></i> IT Service Management (ITIL)</span>
+                        <span class="comp-item"><i class="fas fa-handshake"></i> Vendor Management</span>
+                        <span class="comp-item"><i class="fas fa-file-alt"></i> Technical Documentation</span>
+                        <span class="comp-item"><i class="fas fa-tasks"></i> Project Management</span>
+                        <span class="comp-item"><i class="fas fa-code"></i> SQL Query Development</span>
+                        <span class="comp-item"><i class="fab fa-react"></i> React / Next.js</span>
+                        <span class="comp-item"><i class="fab fa-python"></i> Python / PHP</span>
+                        <span class="comp-item"><i class="fas fa-mobile-alt"></i> Flutter (Mobile Dev)</span>
+                        <span class="comp-item"><i class="fab fa-git-alt"></i> Git / Version Control</span>
+                        <span class="comp-item"><i class="fas fa-phone-alt"></i> IP Telephony (3CX)</span>
+                        <span class="comp-item"><i class="fas fa-ticket-alt"></i> osTicket – Support Ticketing</span>
+                        <span class="comp-item"><i class="fas fa-hospital"></i> HMS / EMR Systems</span>
+                    </div>
+                </section>
+
+                <!-- WORK EXPERIENCE -->
+                <section class="section">
+                    <h2><i class="fas fa-briefcase"></i> IT &amp; ICT Experience</h2>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h3>IT Technician &amp; ICT Educator</h3>
+                            <span class="org">Lukenya British Curriculum School, Machakos</span>
+                            <span class="date">Aug 2024 – Present</span>
+                        </div>
+                        <div class="exp-desc">
+                            <ul>
+                                <li><i class="fas fa-circle"></i> Install, configure, and maintain hardware, software, OS, networks, printers, and scanners.</li>
+                                <li><i class="fas fa-circle"></i> Monitor and maintain computer systems, networks, and related infrastructure.</li>
+                                <li><i class="fas fa-circle"></i> Respond promptly to service requests; provide remote and in-person technical support.</li>
+                                <li><i class="fas fa-circle"></i> Create and manage user accounts and access rights.</li>
+                                <li><i class="fas fa-circle"></i> Troubleshoot, repair, and replace ICT equipment as required.</li>
+                                <li><i class="fas fa-circle"></i> Test and evaluate new technologies to improve operational efficiency.</li>
+                                <li><i class="fas fa-circle"></i> Support staff training on ICT systems and applications.</li>
+                                <li><i class="fas fa-circle"></i> Uphold and enhance information security practices and controls.</li>
+                                <li><i class="fas fa-circle"></i> Develop and implement ICT communication and awareness initiatives.</li>
+                                <li><i class="fas fa-circle"></i> Ensure efficient flow of information to members and stakeholders.</li>
+                                <li><i class="fas fa-circle"></i> Respond to routine member inquiries via phone and email.</li>
+                                <li><i class="fas fa-circle"></i> Promote core values: Authenticity, Disruption, Presence, Progression.</li>
+                                <li><i class="fas fa-circle"></i> Manage Windows &amp; Linux Server: Active Directory, Group Policy, DNS, DHCP.</li>
+                                <li><i class="fas fa-circle"></i> Administer M365: Exchange Online, SharePoint, Teams, Entra ID.</li>
+                                <li><i class="fas fa-circle"></i> Design workflow automation using Power Platform (Apps, Automate, Pages).</li>
+                            </ul>
+                            <div class="values-badge">
+                                <span><i class="fas fa-check-circle"></i> Authenticity</span>
+                                <span><i class="fas fa-bolt"></i> Disruption</span>
+                                <span><i class="fas fa-users"></i> Presence</span>
+                                <span><i class="fas fa-chart-line"></i> Progression</span>
+                            </div>
+                            <div class="impact-highlight">
+                                <span><i class="fas fa-arrow-down"></i> Misfiling reduced 60%</span>
+                                <span><i class="fas fa-users"></i> ICT club +45%</span>
+                                <span><i class="fas fa-clock"></i> Research retrieval +25%</span>
+                                <span><i class="fas fa-book-reader"></i> Reading comprehension +18%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h3>System Librarian (ICT Support)</h3>
+                            <span class="org">Kenya National Library Service, Nakuru</span>
+                            <span class="date">May 2024 – Aug 2024</span>
+                        </div>
+                        <div class="exp-desc">
+                            <ul>
+                                <li><i class="fas fa-circle"></i> First-line and tier-2 technical support for library systems, hardware, and network issues.</li>
+                                <li><i class="fas fa-circle"></i> Digital cataloguing &amp; metadata creation (MARC21, DDC); managed records request workflows.</li>
+                                <li><i class="fas fa-circle"></i> Hands-on ICT training in MS Office suite and digital literacy for 50+ staff and community members.</li>
+                                <li><i class="fas fa-circle"></i> Redesigned finding aids – <strong>reduced research time by 25%</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <h3>Assistant Librarian Intern (Legal IT)</h3>
+                            <span class="org">Meru Law Courts, Meru</span>
+                            <span class="date">May 2023 – Aug 2023</span>
+                        </div>
+                        <div class="exp-desc">
+                            <ul>
+                                <li><i class="fas fa-circle"></i> Legal records management: classification, securing court case files, and digital indexing.</li>
+                                <li><i class="fas fa-circle"></i> Digitized and catalogued <strong>500+ historical court case files</strong> – improved retrieval by 30%.</li>
+                                <li><i class="fas fa-circle"></i> Reference services to judges, magistrates, and legal researchers.</li>
+                                <li><i class="fas fa-circle"></i> Managed online legal databases and e-resources; trained staff on search strategies.</li>
+                                <li><i class="fas fa-circle"></i> Ensured strict data protection and confidentiality for sensitive legal information.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KPIs -->
+                <section class="section">
+                    <h2><i class="fas fa-chart-simple"></i> Key Performance Indicators (KPIs)</h2>
+                    <div class="kpi-grid">
+                        <span class="kpi-item"><i class="fas fa-server"></i> System uptime &amp; availability</span>
+                        <span class="kpi-item"><i class="fas fa-clock"></i> Avg response / resolution time</span>
+                        <span class="kpi-item"><i class="fas fa-check-double"></i> Incidents resolved within SLA</span>
+                        <span class="kpi-item"><i class="fas fa-wifi"></i> Network availability &amp; performance</span>
+                        <span class="kpi-item"><i class="fas fa-database"></i> Backup &amp; recovery test success</span>
+                        <span class="kpi-item"><i class="fas fa-shield"></i> Security policy compliance</span>
+                        <span class="kpi-item"><i class="fas fa-smile"></i> User satisfaction</span>
+                        <span class="kpi-item"><i class="fas fa-upload"></i> Timely patches &amp; updates</span>
+                        <span class="kpi-item"><i class="fas fa-boxes"></i> Asset inventory accuracy</span>
+                        <span class="kpi-item"><i class="fas fa-bolt"></i> Recurring issues reduction</span>
+                    </div>
+                </section>
+
+                <!-- EDUCATION -->
+                <section class="section">
+                    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                    <div class="edu-item">
+                        <div><strong>BSc Information Science (ICT Option)</strong><div style="font-size:0.85rem;color:#1f5777;">Meru University of Science &amp; Technology</div></div>
+                        <div><span class="edu-detail">2020 – 2024</span> <span class="badge-tech">Second Class Lower Division</span></div>
+                    </div>
+                    <div class="edu-item">
+                        <div><strong>KCSE</strong><div style="font-size:0.85rem;color:#1f5777;">Nyarach Mixed Day Secondary School</div></div>
+                        <div><span class="edu-detail">2015 – 2019</span> <span class="badge-tech">C+ (Aggregate 51)</span></div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:0.8rem;background:#f4faff;padding:0.6rem 1.2rem;border-radius:16px;font-size:0.85rem;">
+                        <span><i class="fas fa-language" style="color:#1f6e8c;"></i> <strong>English</strong> · Fluent (C1)</span>
+                        <span><i class="fas fa-language" style="color:#1f6e8c;"></i> <strong>Kiswahili</strong> · Fluent (C1)</span>
+                        <span><i class="fas fa-book-open" style="color:#1f6e8c;"></i> MARC21 · AACR2 · RDA · LoC · DDC</span>
+                        <span><i class="fas fa-windows" style="color:#1f6e8c;"></i> Windows Server · AD</span>
+                        <span><i class="fas fa-cogs" style="color:#1f6e8c;"></i> ERP · PMS · POS · HMS</span>
+                    </div>
+                </section>
+
+                <!-- ACHIEVEMENTS -->
+                <section class="section">
+                    <h2><i class="fas fa-star"></i> Key Impact &amp; Roles</h2>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:0.85rem;">
+                        <div style="background:#eef6fc;padding:0.4rem 0.8rem;border-radius:30px;"><i class="fas fa-chart-line" style="color:#1f7a9e;"></i> +35% research projects</div>
+                        <div style="background:#eef6fc;padding:0.4rem 0.8rem;border-radius:30px;"><i class="fas fa-mobile-alt"></i> +40% circulation</div>
+                        <div style="background:#eef6fc;padding:0.4rem 0.8rem;border-radius:30px;"><i class="fas fa-wheelchair"></i> Digital Access Corner</div>
+                        <div style="background:#eef6fc;padding:0.4rem 0.8rem;border-radius:30px;"><i class="fas fa-futbol"></i> Head of House · Football Manager</div>
+                        <div style="background:#eef6fc;padding:0.4rem 0.8rem;border-radius:30px;"><i class="fas fa-church"></i> Chapel Coordinator</div>
+                        <div style="background:#eef6fc;padding:0.4rem 0.8rem;border-radius:30px;"><i class="fas fa-handshake"></i> Vendor coordination</div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script>
+        const PASSWORD = "2020";
+        const modal = document.getElementById('passwordModal');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsg = document.getElementById('errorMsg');
+        let unlockAllowed = false;
+
+        function openModal() {
+            modal.classList.add('active');
+            passwordInput.value = '';
+            errorMsg.classList.remove('show');
+            passwordInput.focus();
+            unlockAllowed = false;
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function unlockDownload() {
+            const entered = passwordInput.value.trim();
+            if (entered === PASSWORD) {
+                unlockAllowed = true;
+                closeModal();
+                // Trigger print after a tiny delay to allow modal to close
+                setTimeout(() => {
+                    window.print();
+                }, 300);
+            } else {
+                errorMsg.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        // Enter key in password field
+        passwordInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                unlockDownload();
+            }
+        });
+
+        // Click outside modal to close
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Override print to check if unlocked
+        const originalPrint = window.print;
+        window.print = function() {
+            if (unlockAllowed) {
+                originalPrint.call(window);
+                unlockAllowed = false; // reset after print
+            } else {
+                // If someone tries to print via browser menu, show modal
+                openModal();
+            }
+        };
+
+        // Also prevent print from keyboard shortcuts unless unlocked
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                if (!unlockAllowed) {
+                    e.preventDefault();
+                    openModal();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

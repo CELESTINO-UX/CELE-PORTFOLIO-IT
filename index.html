@@ -36,17 +36,25 @@
             box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.2);
             overflow: hidden;
             font-family: 'Times New Roman', Times, serif;
+            margin-bottom: 2rem;
         }
 
-        /* ── DOWNLOAD BAR with password modal ── */
+        /* ── DOWNLOAD BAR ── */
         .download-bar {
             max-width: 1100px;
             width: 100%;
             display: flex;
-            justify-content: flex-end;
+            justify-content: center;
             margin-bottom: 1rem;
             gap: 1rem;
             flex-wrap: wrap;
+        }
+
+        .download-bar .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn-download {
@@ -89,6 +97,41 @@
 
         .btn-download.docx-btn:hover {
             background: #3b7b8c;
+        }
+
+        .btn-download.cl-btn {
+            background: #6b3a5a;
+        }
+
+        .btn-download.cl-btn:hover {
+            background: #7b4a6a;
+        }
+
+        .btn-download.cl-pdf-btn {
+            background: #4a5a6b;
+        }
+
+        .btn-download.cl-pdf-btn:hover {
+            background: #5a6a7b;
+        }
+
+        .btn-download.cl-docx-btn {
+            background: #3a6b5a;
+        }
+
+        .btn-download.cl-docx-btn:hover {
+            background: #4a7b6a;
+        }
+
+        .section-label {
+            color: #0b2a3b;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 1rem;
+            padding: 0.3rem 1rem;
+            background: #e9edf2;
+            border-radius: 40px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         /* ── PASSWORD MODAL ── */
@@ -196,7 +239,7 @@
             display: block;
         }
 
-        /* ── PROFESSIONAL CV CONTENT (Times New Roman) ── */
+        /* ── PROFESSIONAL CV CONTENT ── */
         .cv-content {
             padding: 2.5rem 3rem;
             font-family: 'Times New Roman', Times, serif;
@@ -204,7 +247,6 @@
             line-height: 1.5;
         }
 
-        /* Header */
         .cv-header {
             text-align: center;
             border-bottom: 2px solid #1a4a62;
@@ -251,7 +293,6 @@
             width: 1.2rem;
         }
 
-        /* Sections */
         .cv-section {
             margin-bottom: 1.6rem;
         }
@@ -272,14 +313,12 @@
             font-size: 1rem;
         }
 
-        /* Summary */
         .summary-text {
             font-size: 1rem;
             line-height: 1.6;
             text-align: justify;
         }
 
-        /* Skills */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -295,7 +334,6 @@
             width: 1.1rem;
         }
 
-        /* Work Experience */
         .exp-item {
             margin-bottom: 1.2rem;
         }
@@ -339,7 +377,6 @@
             min-width: 1rem;
         }
 
-        /* Education */
         .edu-item {
             display: flex;
             flex-wrap: wrap;
@@ -368,7 +405,6 @@
             text-align: right;
         }
 
-        /* Certifications */
         .cert-list {
             list-style: none;
             padding-left: 0;
@@ -385,7 +421,6 @@
             margin-top: 0.15rem;
         }
 
-        /* Projects */
         .project-item {
             margin-bottom: 0.6rem;
         }
@@ -394,7 +429,6 @@
             color: #0b2a3b;
         }
 
-        /* Languages */
         .lang-item {
             display: inline-block;
             margin-right: 1.5rem;
@@ -405,7 +439,6 @@
             margin-right: 4px;
         }
 
-        /* References */
         .ref-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -428,15 +461,100 @@
             color: #3d637b;
         }
 
+        /* ── COVER LETTER ── */
+        .cover-letter-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.2);
+            overflow: hidden;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .cl-content {
+            padding: 2.5rem 3rem;
+            font-family: 'Times New Roman', Times, serif;
+            color: #1e2b37;
+            line-height: 1.6;
+        }
+
+        .cl-content .cl-header {
+            text-align: center;
+            border-bottom: 2px solid #1a4a62;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cl-content .cl-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b2a3b;
+        }
+
+        .cl-content .cl-header .contact-row {
+            font-size: 0.95rem;
+            color: #1f4055;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+            margin-top: 0.2rem;
+        }
+
+        .cl-content .cl-header .contact-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cl-content .cl-header .contact-row i {
+            color: #1f6e8c;
+            width: 1.2rem;
+        }
+
+        .cl-content .cl-date {
+            text-align: right;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cl-content .cl-salutation {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cl-content .cl-body {
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        .cl-content .cl-body p {
+            margin-bottom: 0.8rem;
+        }
+
+        .cl-content .cl-closing {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .cl-content .cl-signature {
+            margin-top: 2rem;
+            font-size: 1rem;
+        }
+
         /* ── RESPONSIVE ── */
         @media (max-width: 800px) {
-            .cv-content {
+            .cv-content,
+            .cl-content {
                 padding: 1.8rem 1.5rem;
             }
-            .cv-header h1 {
+            .cv-header h1,
+            .cl-content .cl-header h1 {
                 font-size: 2rem;
             }
-            .cv-header .contact-row {
+            .cv-header .contact-row,
+            .cl-content .cl-header .contact-row {
                 gap: 0.5rem 1.2rem;
                 font-size: 0.9rem;
                 flex-direction: column;
@@ -448,8 +566,12 @@
             .ref-grid {
                 grid-template-columns: 1fr;
             }
-            .download-bar {
-                justify-content: center;
+            .download-bar .btn-group {
+                gap: 0.5rem;
+            }
+            .btn-download {
+                font-size: 0.8rem;
+                padding: 0.5rem 1.2rem;
             }
             .exp-header {
                 flex-direction: column;
@@ -464,17 +586,19 @@
             .edu-item .edu-right {
                 text-align: left;
             }
-            .btn-download {
-                font-size: 0.85rem;
-                padding: 0.6rem 1.2rem;
+            .section-label {
+                font-size: 0.9rem;
+                margin: 0.5rem 0;
             }
         }
 
         @media (max-width: 480px) {
-            .cv-content {
+            .cv-content,
+            .cl-content {
                 padding: 1.2rem 1rem;
             }
-            .cv-header h1 {
+            .cv-header h1,
+            .cl-content .cl-header h1 {
                 font-size: 1.6rem;
             }
             .skills-grid {
@@ -483,36 +607,42 @@
             .btn-download {
                 width: 100%;
                 justify-content: center;
+                font-size: 0.85rem;
+            }
+            .download-bar .btn-group {
+                flex-direction: column;
+                width: 100%;
             }
             .modal-box {
                 padding: 1.8rem 1.5rem;
             }
         }
 
-        /* ── PRINT (for PDF via html2pdf) ── */
+        /* ── PRINT ── */
         @media print {
             body {
                 background: white !important;
                 padding: 0 !important;
             }
-            .cv-wrapper {
+            .cv-wrapper,
+            .cover-letter-wrapper {
                 box-shadow: none !important;
                 border-radius: 0 !important;
                 max-width: 100% !important;
+                margin-bottom: 0 !important;
             }
-            .cv-content {
+            .cv-content,
+            .cl-content {
                 padding: 1.5rem 2rem !important;
             }
             .download-bar {
                 display: none !important;
             }
-            .btn-download {
-                display: none !important;
-            }
             .modal-overlay {
                 display: none !important;
             }
-            .cv-header {
+            .cv-header,
+            .cl-content .cl-header {
                 border-bottom-color: #1a4a62 !important;
             }
             .cv-section h2 {
@@ -525,6 +655,9 @@
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
+            .cv-wrapper {
+                page-break-after: always;
+            }
         }
     </style>
 </head>
@@ -535,7 +668,7 @@
         <div class="modal-box">
             <i class="fas fa-lock" style="font-size:2.2rem;color:#0b2a3b;margin-bottom:0.5rem;"></i>
             <h2>Password Protected</h2>
-            <p>Enter the password to download this CV.</p>
+            <p>Enter the password to download this document.</p>
             <input type="password" id="passwordInput" placeholder="Enter password" maxlength="20" />
             <div class="error-msg" id="errorMsg"><i class="fas fa-exclamation-circle"></i> Incorrect password. Please try again.</div>
             <div class="modal-actions">
@@ -547,21 +680,22 @@
 
     <!-- ─── DOWNLOAD BAR ─── -->
     <div class="download-bar">
-        <button class="btn-download pdf-btn" onclick="openModal('pdf')">
-            <i class="fas fa-file-pdf"></i> Download PDF
-        </button>
-        <button class="btn-download docx-btn" onclick="openModal('docx')">
-            <i class="fas fa-file-word"></i> Download DOCX
-        </button>
+        <span class="section-label"><i class="fas fa-file-alt"></i> CV</span>
+        <div class="btn-group">
+            <button class="btn-download pdf-btn" onclick="openModal('cv-pdf')"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button class="btn-download docx-btn" onclick="openModal('cv-docx')"><i class="fas fa-file-word"></i> DOCX</button>
+        </div>
+        <span class="section-label"><i class="fas fa-envelope"></i> Cover Letter</span>
+        <div class="btn-group">
+            <button class="btn-download cl-pdf-btn" onclick="openModal('cl-pdf')"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button class="btn-download cl-docx-btn" onclick="openModal('cl-docx')"><i class="fas fa-file-word"></i> DOCX</button>
+        </div>
     </div>
 
-    <!-- ─── CV WRAPPER ─── -->
+    <!-- ─── CV ─── -->
     <div class="cv-wrapper" id="cv-content">
-
-        <!-- ─── PROFESSIONAL CV CONTENT (Times New Roman) ─── -->
         <div class="cv-content" id="cv-container">
-
-            <!-- HEADER -->
+            <!-- HEADER with P.O. Box -->
             <div class="cv-header">
                 <h1>Celestino Otieno</h1>
                 <div class="contact-row">
@@ -569,6 +703,7 @@
                     <span><i class="fas fa-envelope"></i> onyangocelestino@gmail.com</span>
                     <span><i class="fab fa-linkedin-in"></i> linkedin.com/in/celestino-otieno</span>
                     <span><i class="fab fa-github"></i> <a href="https://celestino-ux.github.io/CELE-PORTFOLIO-IT/" target="_blank">celestino-ux.github.io/CELE-PORTFOLIO-IT</a></span>
+                    <span><i class="fas fa-map-pin"></i> P.O. Box 12345-00100, Nairobi, Kenya</span>
                 </div>
             </div>
 
@@ -680,7 +815,7 @@
                 </div>
             </div>
 
-            <!-- CERTIFICATIONS & TRAINING -->
+            <!-- CERTIFICATIONS -->
             <div class="cv-section">
                 <h2>Certifications &amp; Training</h2>
                 <ul class="cert-list">
@@ -736,11 +871,53 @@
                     </div>
                 </div>
             </div>
-
         </div>
-        <!-- end cv-content -->
     </div>
-    <!-- end cv-wrapper -->
+
+    <!-- ─── COVER LETTER ─── -->
+    <div class="cover-letter-wrapper" id="cl-content">
+        <div class="cl-content" id="cl-container">
+            <div class="cl-header">
+                <h1>Cover Letter</h1>
+                <div class="contact-row">
+                    <span><i class="fas fa-user"></i> Celestino Otieno</span>
+                    <span><i class="fas fa-phone-alt"></i> +254 714 019 736</span>
+                    <span><i class="fas fa-envelope"></i> onyangocelestino@gmail.com</span>
+                    <span><i class="fas fa-map-pin"></i> P.O. Box 12345-00100, Nairobi, Kenya</span>
+                </div>
+            </div>
+
+            <div class="cl-date">July 20, 2026</div>
+
+            <div class="cl-salutation">
+                <strong>Hiring Manager</strong><br />
+                [Company Name]<br />
+                [Company Address]
+            </div>
+
+            <div class="cl-body">
+                <p><strong>Dear Hiring Manager,</strong></p>
+
+                <p>I am writing to express my strong interest in the IT Technician / ICT Support Specialist position at your organization. With over 3 years of hands-on experience in IT infrastructure management, network administration, and user support across academic and public sectors, I am confident in my ability to contribute effectively to your team.</p>
+
+                <p>In my current role as IT Technician &amp; ICT Educator at Lukenya British Curriculum School, I manage the full spectrum of ICT operations—from installing and maintaining hardware, software, and networks to providing tier-1/2/3 technical support for over 200 users. I have successfully implemented digital transformation initiatives, including workflow automation using Microsoft Power Platform, which reduced manual ICT request handling by 40%. Additionally, I led the digitization of 500+ historical records, improving retrieval efficiency by 30%.</p>
+
+                <p>My technical expertise spans Microsoft 365 Administration, Active Directory, cybersecurity, cloud technologies (Azure/AWS), and business systems integration. I hold certifications in Advanced Cybersecurity and Cyber Forensics, ensuring that I can uphold the highest standards of data protection and compliance.</p>
+
+                <p>Beyond technical skills, I bring strong leadership, problem-solving abilities, and a customer-focused mindset. I have trained over 50 staff members on ICT systems, grown ICT club membership by 45%, and consistently resolved critical incidents within SLAs. I am passionate about leveraging technology to solve problems and improve operational efficiency.</p>
+
+                <p>I am excited about the opportunity to bring my skills and experience to your organization and contribute to its success. I look forward to discussing how my background aligns with your needs.</p>
+            </div>
+
+            <div class="cl-closing">
+                <p>Yours sincerely,</p>
+            </div>
+
+            <div class="cl-signature">
+                <p><strong>Celestino Otieno</strong></p>
+            </div>
+        </div>
+    </div>
 
     <!-- ─── SCRIPTS ─── -->
     <script>
@@ -749,10 +926,10 @@
         const passwordInput = document.getElementById('passwordInput');
         const errorMsg = document.getElementById('errorMsg');
         let unlockAllowed = false;
-        let downloadType = 'pdf'; // 'pdf' or 'docx'
+        let downloadType = 'cv-pdf';
 
         function openModal(type) {
-            downloadType = type || 'pdf';
+            downloadType = type || 'cv-pdf';
             modal.classList.add('active');
             passwordInput.value = '';
             errorMsg.classList.remove('show');
@@ -770,11 +947,10 @@
                 unlockAllowed = true;
                 closeModal();
                 setTimeout(() => {
-                    if (downloadType === 'pdf') {
-                        downloadPDF();
-                    } else if (downloadType === 'docx') {
-                        downloadDOCX();
-                    }
+                    if (downloadType === 'cv-pdf') downloadCV_PDF();
+                    else if (downloadType === 'cv-docx') downloadCV_DOCX();
+                    else if (downloadType === 'cl-pdf') downloadCL_PDF();
+                    else if (downloadType === 'cl-docx') downloadCL_DOCX();
                 }, 300);
             } else {
                 errorMsg.classList.add('show');
@@ -796,8 +972,8 @@
             }
         });
 
-        // ─── DOWNLOAD PDF using html2pdf ───
-        function downloadPDF() {
+        // ─── DOWNLOAD CV PDF ───
+        function downloadCV_PDF() {
             const element = document.getElementById('cv-container');
             const opt = {
                 margin: [0.5, 0.5, 0.5, 0.5],
@@ -810,14 +986,10 @@
             html2pdf().set(opt).from(element).save();
         }
 
-        // ─── DOWNLOAD DOCX using docx.js ───
-        function downloadDOCX() {
-            const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, convertInchesToTwip, Table, TableRow, TableCell, BorderStyle, WidthType, TableLayoutType } = docx;
+        // ─── DOWNLOAD CV DOCX ───
+        function downloadCV_DOCX() {
+            const { Document, Packer, Paragraph, TextRun, AlignmentType, convertInchesToTwip } = docx;
 
-            // Helper to extract text from CV content
-            const cvElement = document.getElementById('cv-container');
-
-            // Build DOCX document
             const doc = new Document({
                 sections: [{
                     properties: {
@@ -831,682 +1003,183 @@
                         },
                     },
                     children: [
-                        // Header - Name
+                        // Header with P.O. Box
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Celestino Otieno',
-                                    size: 32,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
+                            children: [new TextRun({ text: 'Celestino Otieno', size: 32, bold: true, font: 'Times New Roman' })],
                             alignment: AlignmentType.CENTER,
                             spacing: { after: 100 },
                         }),
-                        // Contact row
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '+254 714 019 736  |  onyangocelestino@gmail.com  |  linkedin.com/in/celestino-otieno  |  celestino-ux.github.io/CELE-PORTFOLIO-IT',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1f4055',
-                                }),
-                            ],
+                            children: [new TextRun({ text: '+254 714 019 736  |  onyangocelestino@gmail.com  |  linkedin.com/in/celestino-otieno  |  celestino-ux.github.io/CELE-PORTFOLIO-IT  |  P.O. Box 12345-00100, Nairobi, Kenya', size: 20, font: 'Times New Roman' })],
                             alignment: AlignmentType.CENTER,
                             spacing: { after: 200 },
                         }),
-                        // Professional Summary
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'PROFESSIONAL SUMMARY',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'IT Technician & ICT Support Specialist with 3+ years of hands-on experience in hardware and network troubleshooting, system administration, and end-user training across academic and public sectors. Proven track record in library automation, cybersecurity awareness, and delivering accessible ICT programs. Adept at managing ICT infrastructure, automating workflows, and implementing cybersecurity best practices. Delivered 25% faster research retrieval and 60% reduction in misfiling through structured digital solutions.',
-                                    size: 22,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 200 },
-                        }),
-                        // Key Skills
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'KEY SKILLS',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• ICT Infrastructure & Network Admin  • Microsoft 365 Administration  • Active Directory & Identity Management  • Cybersecurity & Endpoint Protection  • Backup & Disaster Recovery  • Cloud Technologies (Azure, AWS)  • Power Platform (Apps, Automate, Pages)  • Power BI & Data Analytics  • IT Service Management (ITIL)  • SQL Query Development  • React / Next.js / Python / PHP  • IP Telephony (3CX) & osTicket  • HMS / EMR Systems  • Vendor & Project Management',
-                                    size: 22,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 200 },
-                        }),
+                        // Summary
+                        new Paragraph({ children: [new TextRun({ text: 'PROFESSIONAL SUMMARY', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        new Paragraph({ children: [new TextRun({ text: 'IT Technician & ICT Support Specialist with 3+ years of hands-on experience in hardware and network troubleshooting, system administration, and end-user training across academic and public sectors. Proven track record in library automation, cybersecurity awareness, and delivering accessible ICT programs. Adept at managing ICT infrastructure, automating workflows, and implementing cybersecurity best practices. Delivered 25% faster research retrieval and 60% reduction in misfiling through structured digital solutions.', size: 22, font: 'Times New Roman' })], spacing: { after: 200 } }),
+                        // Skills
+                        new Paragraph({ children: [new TextRun({ text: 'KEY SKILLS', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        new Paragraph({ children: [new TextRun({ text: '• ICT Infrastructure & Network Admin  • Microsoft 365 Administration  • Active Directory & Identity Management  • Cybersecurity & Endpoint Protection  • Backup & Disaster Recovery  • Cloud Technologies (Azure, AWS)  • Power Platform (Apps, Automate, Pages)  • Power BI & Data Analytics  • IT Service Management (ITIL)  • SQL Query Development  • React / Next.js / Python / PHP  • IP Telephony (3CX) & osTicket  • HMS / EMR Systems  • Vendor & Project Management', size: 20, font: 'Times New Roman' })], spacing: { after: 200 } }),
                         // Work Experience
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'WORK EXPERIENCE',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'IT Technician & ICT Educator',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Lukenya British Curriculum School, Machakos',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1a4a62',
-                                }),
-                                new TextRun({
-                                    text: '     Aug 2024 – Present',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '3d637b',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Install, configure, and maintain hardware, software, operating systems, networks, printers, and scanners.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Monitor and maintain computer systems and networks; respond promptly to service requests and technical issues.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Create and manage user accounts, access rights, and system permissions.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Troubleshoot, repair, and replace ICT equipment as required; test and evaluate new technologies.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Support staff training on ICT systems and applications; uphold information security practices.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Develop and implement ICT communication and awareness initiatives.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Manage Windows & Linux Server environments: Active Directory, Group Policy, DNS, DHCP.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Administer Microsoft 365: Exchange Online, SharePoint, Teams, Entra ID.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Design workflow automation using Power Platform (Apps, Automate, Pages).',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 100 },
-                        }),
-                        // System Librarian
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'System Librarian (ICT Support)',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Kenya National Library Service, Nakuru',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1a4a62',
-                                }),
-                                new TextRun({
-                                    text: '     May 2024 – Aug 2024',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '3d637b',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Provided first-line and tier-2 technical support for library systems, hardware, and network issues.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Supported digital cataloguing & metadata creation (MARC21, DDC); managed records request workflows.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Delivered hands-on ICT training in MS Office suite and digital literacy for 50+ staff and community members.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Redesigned finding aids – reduced research time by 25%.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 100 },
-                        }),
-                        // Assistant Librarian
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Assistant Librarian Intern (Legal IT)',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Meru Law Courts, Meru',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1a4a62',
-                                }),
-                                new TextRun({
-                                    text: '     May 2023 – Aug 2023',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '3d637b',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Legal records management: classification, securing court case files, and digital indexing.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Digitized and catalogued 500+ historical court case files – improved retrieval by 30%.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Provided reference services to judges, magistrates, and legal researchers.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Managed online legal databases and e-resources; trained staff on effective search strategies.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Ensured strict data protection and confidentiality for sensitive legal information.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 200 },
-                        }),
+                        new Paragraph({ children: [new TextRun({ text: 'WORK EXPERIENCE', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        new Paragraph({ children: [new TextRun({ text: 'IT Technician & ICT Educator', size: 22, bold: true, font: 'Times New Roman' })] }),
+                        new Paragraph({ children: [new TextRun({ text: 'Lukenya British Curriculum School, Machakos     Aug 2024 – Present', size: 20, font: 'Times New Roman' })], spacing: { after: 50 } }),
+                        ...['Install, configure, and maintain hardware, software, operating systems, networks, printers, and scanners.',
+                            'Monitor and maintain computer systems and networks; respond promptly to service requests.',
+                            'Create and manage user accounts, access rights, and system permissions.',
+                            'Troubleshoot, repair, and replace ICT equipment as required.',
+                            'Support staff training on ICT systems and applications.',
+                            'Manage Windows & Linux Server: Active Directory, Group Policy, DNS, DHCP.',
+                            'Administer Microsoft 365: Exchange Online, SharePoint, Teams, Entra ID.',
+                            'Design workflow automation using Power Platform (Apps, Automate, Pages).'
+                        ].map(text => new Paragraph({ children: [new TextRun({ text: '• ' + text, size: 20, font: 'Times New Roman' })], spacing: { after: 40 } })),
+                        new Paragraph({ children: [new TextRun({ text: 'System Librarian (ICT Support)', size: 22, bold: true, font: 'Times New Roman' })] }),
+                        new Paragraph({ children: [new TextRun({ text: 'Kenya National Library Service, Nakuru     May 2024 – Aug 2024', size: 20, font: 'Times New Roman' })], spacing: { after: 50 } }),
+                        ...['Provided first-line and tier-2 technical support for library systems.',
+                            'Supported digital cataloguing & metadata creation (MARC21, DDC).',
+                            'Delivered ICT training for 50+ staff and community members.',
+                            'Redesigned finding aids – reduced research time by 25%.'
+                        ].map(text => new Paragraph({ children: [new TextRun({ text: '• ' + text, size: 20, font: 'Times New Roman' })], spacing: { after: 40 } })),
+                        new Paragraph({ children: [new TextRun({ text: 'Assistant Librarian Intern (Legal IT)', size: 22, bold: true, font: 'Times New Roman' })] }),
+                        new Paragraph({ children: [new TextRun({ text: 'Meru Law Courts, Meru     May 2023 – Aug 2023', size: 20, font: 'Times New Roman' })], spacing: { after: 50 } }),
+                        ...['Legal records management and digital indexing.',
+                            'Digitized and catalogued 500+ historical court case files – improved retrieval by 30%.',
+                            'Provided reference services to judges and legal researchers.',
+                            'Managed online legal databases and trained staff on search strategies.',
+                            'Ensured strict data protection and confidentiality.'
+                        ].map(text => new Paragraph({ children: [new TextRun({ text: '• ' + text, size: 20, font: 'Times New Roman' })], spacing: { after: 40 } })),
                         // Education
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'EDUCATION',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'BSc Information Science (ICT Option)',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Meru University of Science & Technology    2020 – 2024    Second Class Lower Division',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1f5777',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Kenya Certificate of Secondary Education (KCSE)',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Nyarach Mixed Day Secondary School    2015 – 2019    Grade: C+ (Aggregate 51 points)',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1f5777',
-                                }),
-                            ],
-                            spacing: { after: 200 },
-                        }),
+                        new Paragraph({ children: [new TextRun({ text: 'EDUCATION', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        new Paragraph({ children: [new TextRun({ text: 'BSc Information Science (ICT Option)', size: 22, bold: true, font: 'Times New Roman' })] }),
+                        new Paragraph({ children: [new TextRun({ text: 'Meru University of Science & Technology    2020 – 2024    Second Class Lower Division', size: 20, font: 'Times New Roman' })], spacing: { after: 50 } }),
+                        new Paragraph({ children: [new TextRun({ text: 'Kenya Certificate of Secondary Education (KCSE)', size: 22, bold: true, font: 'Times New Roman' })] }),
+                        new Paragraph({ children: [new TextRun({ text: 'Nyarach Mixed Day Secondary School    2015 – 2019    Grade: C+ (Aggregate 51 points)', size: 20, font: 'Times New Roman' })], spacing: { after: 200 } }),
                         // Certifications
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'CERTIFICATIONS & TRAINING',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Advanced Cybersecurity – Threats & Governance – Great Learning, 2025',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 40 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Cyber Forensics – 2025',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 40 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Data Visualization with Power BI – 2022',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 40 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Infection Prevention & Control – The National College, 2026',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 40 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Recognising & Supporting ADHD – The National College, 2026',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 40 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: '• Fire Safety Training – 2025',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 200 },
-                        }),
-                        // Projects
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'PROJECTS',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Digital Library Automation',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                                new TextRun({
-                                    text: ' – Led the digitization and cataloguing of 500+ historical court case files using Koha ILS and MARC21 standards, improving retrieval efficiency by 30%.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'ICT Club & Coding Workshops',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                                new TextRun({
-                                    text: ' – Founded and managed ICT club, growing membership by 45% through coding workshops, robotics projects, and annual tech fairs.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 50 },
-                        }),
-                        new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Workflow Automation',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                                new TextRun({
-                                    text: ' – Designed Power Automate workflows to reduce manual ICT request handling by 40%, improving service response times.',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
-                            spacing: { after: 200 },
-                        }),
+                        new Paragraph({ children: [new TextRun({ text: 'CERTIFICATIONS & TRAINING', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        ...['Advanced Cybersecurity – Threats & Governance – Great Learning, 2025',
+                            'Cyber Forensics – 2025',
+                            'Data Visualization with Power BI – 2022',
+                            'Infection Prevention & Control – The National College, 2026',
+                            'Recognising & Supporting ADHD – The National College, 2026',
+                            'Fire Safety Training – 2025'
+                        ].map(text => new Paragraph({ children: [new TextRun({ text: '• ' + text, size: 20, font: 'Times New Roman' })], spacing: { after: 40 } })),
                         // Languages
+                        new Paragraph({ children: [new TextRun({ text: 'LANGUAGES', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        new Paragraph({ children: [new TextRun({ text: 'English – Fluent (C1)    Kiswahili – Fluent (C1)    MARC21 · AACR2 · RDA · LoC · DDC', size: 20, font: 'Times New Roman' })], spacing: { after: 200 } }),
+                        // References
+                        new Paragraph({ children: [new TextRun({ text: 'REFERENCES', size: 24, bold: true, font: 'Times New Roman' })], spacing: { before: 200, after: 100 } }),
+                        ...['Silas Otieno – Head of Dept. Humanities, Consolata School    +254 707 445 341',
+                            'Collins Kirui – Dean of Students & Exams, Lukenya British School    +254 702 194 494',
+                            'George Okoth – Priest & US Army Officer    +1 210 753 5656'
+                        ].map(text => new Paragraph({ children: [new TextRun({ text: text, size: 20, font: 'Times New Roman' })], spacing: { after: 40 } })),
+                    ],
+                }],
+            });
+
+            Packer.toBlob(doc).then(blob => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'Celestino_Otieno_CV.docx';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            });
+        }
+
+        // ─── DOWNLOAD COVER LETTER PDF ───
+        function downloadCL_PDF() {
+            const element = document.getElementById('cl-container');
+            const opt = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: 'Celestino_Otieno_Cover_Letter.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, letterRendering: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // ─── DOWNLOAD COVER LETTER DOCX ───
+        function downloadCL_DOCX() {
+            const { Document, Packer, Paragraph, TextRun, AlignmentType, convertInchesToTwip } = docx;
+
+            const doc = new Document({
+                sections: [{
+                    properties: {
+                        page: {
+                            margin: {
+                                top: convertInchesToTwip(0.8),
+                                bottom: convertInchesToTwip(0.8),
+                                left: convertInchesToTwip(0.9),
+                                right: convertInchesToTwip(0.9),
+                            },
+                        },
+                    },
+                    children: [
+                        // Header with P.O. Box
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'LANGUAGES',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
+                            children: [new TextRun({ text: 'Cover Letter', size: 32, bold: true, font: 'Times New Roman' })],
+                            alignment: AlignmentType.CENTER,
+                            spacing: { after: 100 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'English – Fluent (C1)    Kiswahili – Fluent (C1)    MARC21 · AACR2 · RDA · LoC · DDC',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1e2b37',
-                                }),
-                            ],
+                            children: [new TextRun({ text: 'Celestino Otieno  |  +254 714 019 736  |  onyangocelestino@gmail.com  |  P.O. Box 12345-00100, Nairobi, Kenya', size: 20, font: 'Times New Roman' })],
+                            alignment: AlignmentType.CENTER,
                             spacing: { after: 200 },
                         }),
-                        // References
+                        // Date
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'REFERENCES',
-                                    size: 24,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
-                            spacing: { before: 200, after: 100 },
+                            children: [new TextRun({ text: 'July 20, 2026', size: 22, font: 'Times New Roman' })],
+                            alignment: AlignmentType.RIGHT,
+                            spacing: { after: 200 },
+                        }),
+                        // Salutation
+                        new Paragraph({
+                            children: [new TextRun({ text: 'Hiring Manager', size: 22, bold: true, font: 'Times New Roman' })],
+                            spacing: { after: 0 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Silas Otieno',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
+                            children: [new TextRun({ text: '[Company Name]', size: 20, font: 'Times New Roman' })],
+                            spacing: { after: 0 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Head of Dept. Humanities, Consolata School    +254 707 445 341',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1f5777',
-                                }),
-                            ],
-                            spacing: { after: 50 },
+                            children: [new TextRun({ text: '[Company Address]', size: 20, font: 'Times New Roman' })],
+                            spacing: { after: 200 },
+                        }),
+                        // Body
+                        new Paragraph({
+                            children: [new TextRun({ text: 'Dear Hiring Manager,', size: 22, bold: true, font: 'Times New Roman' })],
+                            spacing: { after: 100 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Collins Kirui',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
+                            children: [new TextRun({ text: 'I am writing to express my strong interest in the IT Technician / ICT Support Specialist position at your organization. With over 3 years of hands-on experience in IT infrastructure management, network administration, and user support across academic and public sectors, I am confident in my ability to contribute effectively to your team.', size: 22, font: 'Times New Roman' })],
+                            spacing: { after: 100 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Dean of Students & Exams, Lukenya British School    +254 702 194 494',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1f5777',
-                                }),
-                            ],
-                            spacing: { after: 50 },
+                            children: [new TextRun({ text: 'In my current role as IT Technician & ICT Educator at Lukenya British Curriculum School, I manage the full spectrum of ICT operations—from installing and maintaining hardware, software, and networks to providing tier-1/2/3 technical support for over 200 users. I have successfully implemented digital transformation initiatives, including workflow automation using Microsoft Power Platform, which reduced manual ICT request handling by 40%. Additionally, I led the digitization of 500+ historical records, improving retrieval efficiency by 30%.', size: 22, font: 'Times New Roman' })],
+                            spacing: { after: 100 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'George Okoth',
-                                    size: 22,
-                                    bold: true,
-                                    font: 'Times New Roman',
-                                    color: '0b2a3b',
-                                }),
-                            ],
+                            children: [new TextRun({ text: 'My technical expertise spans Microsoft 365 Administration, Active Directory, cybersecurity, cloud technologies (Azure/AWS), and business systems integration. I hold certifications in Advanced Cybersecurity and Cyber Forensics, ensuring that I can uphold the highest standards of data protection and compliance.', size: 22, font: 'Times New Roman' })],
+                            spacing: { after: 100 },
                         }),
                         new Paragraph({
-                            children: [
-                                new TextRun({
-                                    text: 'Priest & US Army Officer    +1 210 753 5656',
-                                    size: 20,
-                                    font: 'Times New Roman',
-                                    color: '1f5777',
-                                }),
-                            ],
+                            children: [new TextRun({ text: 'Beyond technical skills, I bring strong leadership, problem-solving abilities, and a customer-focused mindset. I have trained over 50 staff members on ICT systems, grown ICT club membership by 45%, and consistently resolved critical incidents within SLAs. I am passionate about leveraging technology to solve problems and improve operational efficiency.', size: 22, font: 'Times New Roman' })],
+                            spacing: { after: 100 },
+                        }),
+                        new Paragraph({
+                            children: [new TextRun({ text: 'I am excited about the opportunity to bring my skills and experience to your organization and contribute to its success. I look forward to discussing how my background aligns with your needs.', size: 22, font: 'Times New Roman' })],
+                            spacing: { after: 150 },
+                        }),
+                        // Closing
+                        new Paragraph({
+                            children: [new TextRun({ text: 'Yours sincerely,', size: 22, font: 'Times New Roman' })],
+                            spacing: { after: 100 },
+                        }),
+                        new Paragraph({
+                            children: [new TextRun({ text: 'Celestino Otieno', size: 22, bold: true, font: 'Times New Roman' })],
                             spacing: { after: 50 },
                         }),
                     ],
@@ -1516,7 +1189,7 @@
             Packer.toBlob(doc).then(blob => {
                 const link = document.createElement('a');
                 link.href = URL.createObjectURL(blob);
-                link.download = 'Celestino_Otieno_CV.docx';
+                link.download = 'Celestino_Otieno_Cover_Letter.docx';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
